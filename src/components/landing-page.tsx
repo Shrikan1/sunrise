@@ -35,6 +35,11 @@ export default function LandingPage() {
     return () => window.removeEventListener("scroll", updateHeader);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
@@ -65,11 +70,11 @@ export default function LandingPage() {
             <Image src="/images/extracted/01-logo.png" alt="Sunrise Engineers logo" width={68} height={54} priority />
             <span className="brand-copy"><strong>SUNRISE<span>.</span></strong><small>ENGINEERS</small></span>
           </a>
-          <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
+          <nav id="main-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
             {nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
           </nav>
           <a className="header-call" href={`tel:${contact.phonePrimary}`}><span className="call-icon" aria-hidden="true">☎</span><span><small>Talk to an engineer</small><strong>+91 75070 05628</strong></span></a>
-          <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
+          <button className={menuOpen ? "menu-toggle menu-open" : "menu-toggle"} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="main-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /></button>
         </div>
       </header>
 
@@ -97,7 +102,7 @@ export default function LandingPage() {
 
       <section className="contact section-pad" id="contact"><div className="wrap relative z-[1]"><div className="contact-head"><div><div className="eyebrow light"><span className="eyebrow-line" /> START A CONVERSATION</div><h2>Let’s make your<br /><em>next connection.</em></h2></div><p>Tell us what you’re working on. Our team will help you find the right way forward.</p></div><div className="contact-grid"><form className="contact-form" onSubmit={handleSubmit}><div className="form-row"><label>Full name <span>*</span><input name="name" autoComplete="name" placeholder="Your name" required /></label><label>Email address <span>*</span><input type="email" name="email" autoComplete="email" placeholder="you@company.com" required /></label></div><div className="form-row"><label>Phone number <span>*</span><input type="tel" name="phone" autoComplete="tel" placeholder="+91" required /></label><label>Service required<select name="service" defaultValue=""><option value="" disabled>Select a capability</option>{services.map((service) => <option key={service.number}>{service.title}</option>)}</select></label></div><label>Project details<textarea name="message" rows={3} placeholder="A little about your requirement…" /></label><button className="button button-lime submit-button" disabled={submitting}>{submitting ? "Sending…" : "Send enquiry"} <Arrow diagonal /></button>{status && <p className="form-status" role="status">{status}</p>}</form><aside className="contact-aside"><div className="contact-detail"><span>Phone</span><a href={`tel:${contact.phonePrimary}`}>+91 75070 05628</a><small>+91 70668 87480 · +91 97663 60513</small></div><div className="contact-detail"><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a><a href={`mailto:${contact.salesEmail}`}>{contact.salesEmail}</a></div><div className="contact-detail"><span>Office</span><p>{contact.address}</p><a className="map-link" href={contact.map} target="_blank" rel="noreferrer">Get directions <Arrow diagonal /></a></div><div className="contact-hours"><span className="hours-icon">24</span><div><strong>Here when you need us.</strong><p>24/7 emergency service<br />Office: Mon–Sat, 9:00 AM–6:00 PM</p></div></div></aside></div></div></section>
 
-      <footer className="footer"><div className="wrap"><div className="footer-main"><div className="footer-brand"><a className="brand brand-footer" href="#home"><Image src="/images/Logo.jpeg" alt="" width={58} height={46} /><span className="brand-copy"><strong>SUNRISE<span>.</span></strong><small>ENGINEERS</small></span></a><p>Save electricity for<br />your better tomorrow.</p><span className="footer-license">Government Licensed Electrical Contractor</span></div><div className="footer-links"><span>Explore</span><a href="#about">About Sunrise</a><a href="#services">Our capabilities</a><a href="#clients">Our clients</a><a href="#contact">Contact</a></div><div className="footer-links"><span>Capabilities</span>{services.map((service) => <a key={service.number} href="#services">{service.title}</a>)}</div><div className="footer-contact"><span>Get in touch</span><a href={`tel:${contact.phonePrimary}`}>+91 75070 05628</a><a href={`mailto:${contact.email}`}>{contact.email}</a><p>{contact.address}</p></div></div><div className="footer-bottom"><span>© 2025 Sunrise Engineers. All rights reserved.</span><span>Licence No. 212320000410102019 <i /> GST 27ADXPW9890J1Z1</span><a href="#home">Back to top ↑</a></div></div></footer>
+      <footer className="footer"><div className="wrap"><div className="footer-main"><div className="footer-brand"><a className="brand brand-footer" href="#home"><Image src="/images/extracted/01-logo.png" alt="" width={58} height={46} /><span className="brand-copy"><strong>SUNRISE<span>.</span></strong><small>ENGINEERS</small></span></a><p>Save electricity for<br />your better tomorrow.</p><span className="footer-license">Government Licensed Electrical Contractor</span></div><div className="footer-links"><span>Explore</span><a href="#about">About Sunrise</a><a href="#services">Our capabilities</a><a href="#clients">Our clients</a><a href="#contact">Contact</a></div><div className="footer-links"><span>Capabilities</span>{services.map((service) => <a key={service.number} href="#services">{service.title}</a>)}</div><div className="footer-contact"><span>Get in touch</span><a href={`tel:${contact.phonePrimary}`}>+91 75070 05628</a><a href={`mailto:${contact.email}`}>{contact.email}</a><p>{contact.address}</p></div></div><div className="footer-bottom"><span>© 2025 Sunrise Engineers. All rights reserved.</span><span>Licence No. 212320000410102019 <i /> GST 27ADXPW9890J1Z1</span><a href="#home">Back to top ↑</a></div></div></footer>
       <a className="mobile-call" href={`tel:${contact.phonePrimary}`}>Call Sunrise Engineers <Arrow /></a>
     </main>
   );

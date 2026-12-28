@@ -63,10 +63,10 @@ export function ServicesShowcase() {
             {active > 0 && <div className="sequence-previous"><span>{services[active - 1].number}</span><strong>{services[active - 1].title}</strong><span>{serviceCategories[active - 1]}</span></div>}
             <div className="sequence-head"><span>{service.number}</span><strong>{service.title}</strong><span>{serviceCategories[active]}</span></div>
             <article className="service-feature" key={service.number} ref={featureRef} role="tabpanel">
-              <div className="feature-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 100vw, 52vw" priority={active === 0} /><span className="feature-count">SUNRISE ENGINEERS · {service.number} / 06</span></div>
+              <div className="feature-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 760px) 100vw, (max-width: 1664px) 31.25vw, 520px" priority={active === 0} /><span className="feature-count">SUNRISE ENGINEERS · {service.number} / 06</span></div>
               <div className="feature-copy"><div className="feature-copy-top"><span>Electrical solutions · Pune</span><span>Capability {service.number}</span></div><h3>{service.title}</h3><p>{service.description}</p><div className="feature-services"><span>Scope of service</span><ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul></div><a className="text-link" href="#contact">Discuss this service <span className="arrow">→</span></a></div>
             </article>
-            <div className="sequence-next"><span>{services[(active + 1) % services.length].number}</span><strong>{services[(active + 1) % services.length].title}</strong><span>{serviceCategories[(active + 1) % services.length]}</span></div>
+            {active < services.length - 1 && <div className="sequence-next"><span>{services[active + 1].number}</span><strong>{services[active + 1].title}</strong><span>{serviceCategories[active + 1]}</span></div>}
           </div>
           <div className="showcase-foot"><span>Scroll to move through our capabilities</span><span>{String(active + 1).padStart(2, "0")} <i /> 06</span></div>
         </div>
