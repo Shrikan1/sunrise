@@ -1,0 +1,257 @@
+[
+  {
+    "source": "https://www.sunrise-engineers.co.in/Logo.jpeg",
+    "alt": "Logo",
+    "file": "public/images/extracted/01-logo.jpeg",
+    "bytes": 25680,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/heroMain.jpg",
+    "alt": "Electrical Substation",
+    "file": "public/images/extracted/02-electrical-substation.jpg",
+    "bytes": 517992,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/about1.jpg",
+    "alt": "Professional Electrician at Work",
+    "file": "public/images/extracted/03-professional-electrician-at-work.jpg",
+    "bytes": 1936034,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://pplx-res.cloudinary.com/image/upload/v1754991908/pplx_project_search_images/b0b0481db84df7697eb7e1b4a018b4195761093d.png",
+    "alt": "Motor Control Center",
+    "file": "public/images/extracted/04-motor-control-center.png",
+    "bytes": 1885197,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/Transformer.jpg",
+    "alt": "High Voltage Transformers",
+    "file": "public/images/extracted/05-high-voltage-transformers.jpg",
+    "bytes": 577222,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://pplx-res.cloudinary.com/image/upload/v1755025674/pplx_project_search_images/575465d447a22afd01ce1bcc17939dc5efbe1cf3.png",
+    "alt": "Commercial Solar Installation",
+    "file": "public/images/extracted/06-commercial-solar-installation.png",
+    "bytes": 1385888,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/Liason.jpg",
+    "alt": "MSEDCL Services",
+    "file": "public/images/extracted/07-msedcl-services.jpg",
+    "bytes": 258353,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/Maintainance.jpg",
+    "alt": "Maintainance and Testing",
+    "file": "public/images/extracted/08-maintainance-and-testing.jpg",
+    "bytes": 6103670,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/saa.jpg",
+    "alt": "Maintainance and Testing",
+    "file": "public/images/extracted/09-maintainance-and-testing.jpg",
+    "bytes": 2960805,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg",
+    "alt": "Tata",
+    "file": "public/images/extracted/10-tata.svg",
+    "bytes": 2656,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.logo.wine/a/logo/Thermax/Thermax-Logo.wine.svg",
+    "alt": "Thermax",
+    "file": "public/images/extracted/11-thermax.svg",
+    "bytes": 1320,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4b/KSB_Logo_331x146px_GIF-data.gif",
+    "alt": "KSB",
+    "file": "public/images/extracted/12-ksb.gif",
+    "bytes": 3255,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Atlas-Copco-Logo.svg",
+    "alt": "Atlas Copco",
+    "file": "public/images/extracted/13-atlas-copco.svg",
+    "bytes": 29780,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://companieslogo.com/img/orig/PRABHAT.NS-c312a36c.png?t=1720244493",
+    "alt": "Prabhat Dairy",
+    "file": "public/images/extracted/14-prabhat-dairy.png",
+    "bytes": 83598,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Wipro_Primary_Logo_Color_RGB.svg",
+    "alt": "Wipro",
+    "file": "public/images/extracted/15-wipro.svg",
+    "bytes": 12643,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://bsmedia.business-standard.com/_media/bs/img/article/2021-07/16/full/1626446002-3819.jpg",
+    "alt": "Kirloskar",
+    "file": "public/images/extracted/16-kirloskar.jpg",
+    "bytes": 5664,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://poonamusic.com/pms_wp/wp-content/uploads/2019/02/Kalyani-Logo-Bharat-Forge-Logo.jpg",
+    "alt": "Bharat Forge",
+    "file": "public/images/extracted/17-bharat-forge.jpg",
+    "bytes": 21731,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://ravelfire.com/wp-content/uploads/2021/04/Untitled-1_0008_PCS-Logo.jpg",
+    "alt": "Polyrub",
+    "file": "public/images/extracted/18-polyrub.jpg",
+    "bytes": 28518,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://media.licdn.com/dms/image/v2/D560BAQGsZe-U_qSYyA/company-logo_200_200/company-logo_200_200/0/1703752441790/wheels_india_limited_logo?e=2147483647&v=beta&t=T3KngiqHGHBuQlZI8jaBdkbqfwXP5148nX6UlYCEhv8",
+    "alt": "Wheels India Limited",
+    "file": "public/images/extracted/19-wheels-india-limited.img",
+    "bytes": 5245,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.chittorgarh.net/images/ipo/garware-technical-buyback-logo.png",
+    "alt": "Garware",
+    "file": "public/images/extracted/20-garware.png",
+    "bytes": 20469,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://w7.pngwing.com/pngs/243/297/png-transparent-sew-eurodrive-hd-logo.png",
+    "alt": "SEW Eurodrive",
+    "file": "public/images/extracted/21-sew-eurodrive.png",
+    "bytes": 12576,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.neosym.com/images/client10.png",
+    "alt": "Neosym",
+    "file": "public/images/extracted/22-neosym.png",
+    "bytes": 6938,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://media.licdn.com/dms/image/v2/C4E03AQEcD1JlQs_wLQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1652077819398?e=2147483647&v=beta&t=KhhmR6ghpqfS5Wk47MCTqBviYSS_RJDTd6lfPi2Ig1I",
+    "alt": "UltraCorpoTech",
+    "file": "public/images/extracted/23-ultracorpotech.img",
+    "bytes": 5535,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSHoix_QmmjQ0O6r2YhmLt2DdGQ9sxFwrYZw&s",
+    "alt": "Gates",
+    "file": "public/images/extracted/24-gates.img",
+    "bytes": 4191,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://pharmaoffer.com/media/cache/clr/upload/logo/megafine-pharma-p-ltd.webp?version=20242308",
+    "alt": "Megafine",
+    "file": "public/images/extracted/25-megafine.webp",
+    "bytes": 12528,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.emcure.com/wp-content/uploads/2025/02/Emcure.png",
+    "alt": "Emcure",
+    "file": "public/images/extracted/26-emcure.png",
+    "status": "unavailable: HTTPError"
+  },
+  {
+    "source": "https://www.hikal.com/public/front_assets/images/hikal-straight-logo.png",
+    "alt": "Hikal",
+    "file": "public/images/extracted/27-hikal.png",
+    "bytes": 81727,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://mms.businesswire.com/media/20210111006019/en/851536/5/Omniactive_highres.jpg?download=1",
+    "alt": "OmniActive",
+    "file": "public/images/extracted/28-omniactive.jpg",
+    "status": "unavailable: TimeoutError"
+  },
+  {
+    "source": "https://img-mm.manoramaonline.com/content/dam/mm/mo/sampadyam/business-news/images/2024/8/22/infopark.jpg/photos/16x9/photo.jpg",
+    "alt": "Infopark",
+    "file": "public/images/extracted/29-infopark.jpg",
+    "status": "unavailable: HTTPError"
+  },
+  {
+    "source": "https://image-parcours.copainsdavant.com/image/750/1431274430/4226977.jpg",
+    "alt": "Potain",
+    "file": "public/images/extracted/30-potain.jpg",
+    "bytes": 11564,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Fanuc_logo.svg",
+    "alt": "Fanuc",
+    "file": "public/images/extracted/31-fanuc.svg",
+    "bytes": 1519,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.trinityengineers.org.in/img/logo_big.jpg",
+    "alt": "TrinityEngineers",
+    "file": "public/images/extracted/32-trinityengineers.jpg",
+    "status": "unavailable: URLError"
+  },
+  {
+    "source": "https://files.elfsight.com/storage/8bb5d93d-9bf0-4d4f-ad2f-907001a09ab7/03a10181-10ed-4b7f-8d60-c0072fdcb78c/MK-Tron-Master-Logo-Pantone.jpg",
+    "alt": "MK Tron",
+    "file": "public/images/extracted/33-mk-tron.jpg",
+    "bytes": 141818,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://wp.logos-download.com/wp-content/uploads/2019/11/Indian_Railway_Logo_1.png?dl",
+    "alt": "Indian Rails",
+    "file": "public/images/extracted/34-indian-rails.png",
+    "bytes": 1104421,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://www.sunrise-engineers.co.in/mseb.jpg",
+    "alt": "Mahavitaran",
+    "file": "public/images/extracted/35-mahavitaran.jpg",
+    "bytes": 19647,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://contactelec.com.au/wp-content/uploads/2017/01/hager.logo_.png",
+    "alt": "Hager",
+    "file": "public/images/extracted/36-hager.png",
+    "bytes": 24170,
+    "status": "downloaded"
+  },
+  {
+    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsEb_VkP3r6NnOVC7ma23OjHoESvJjTlxYog&s",
+    "alt": "OBSCPerfection",
+    "file": "public/images/extracted/37-obscperfection.img",
+    "bytes": 13769,
+    "status": "downloaded"
+  }
+]
