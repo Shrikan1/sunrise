@@ -26,21 +26,33 @@ export function ServicesShowcase() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const sticky = stickyRef.current;
-    if (!section || !sticky) return;
+    if (!section) return;
 
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 0.45,
-      invalidateOnRefresh: true,
-      onUpdate: ({ progress }) => {
-        const next = Math.min(services.length - 1, Math.floor(progress * services.length));
-        setActive((current) => current === next ? current : next);
-      },
+    const media = gsap.matchMedia();
+    media.add("(min-width: 761px)", () => {
+      const progress = { value: 0 };
+      const smoothProgress = gsap.quickTo(progress, "value", {
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1.15,
+        ease: "power2.out",
+        onUpdate: () => {
+          const next = Math.min(services.length - 1, Math.floor(progress.value));
+          setActive((current) => current === next ? current : next);
+        },
+      });
+      const trigger = ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: "bottom bottom",
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress: scrollProgress }) => smoothProgress(scrollProgress * services.length),
+      });
+      smoothProgress(trigger.progress * services.length);
+      return () => {
+        trigger.kill();
+        gsap.killTweensOf(progress);
+      };
     });
-    return () => trigger.kill();
+    return () => media.revert();
   }, []);
 
   useLayoutEffect(() => {
@@ -48,9 +60,11 @@ export function ServicesShowcase() {
     if (!feature) return;
     const image = feature.querySelector(".feature-image img");
     const text = feature.querySelectorAll(".feature-copy-top, h3, .feature-copy > p, .feature-services, .feature-copy > a");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-    if (image) timeline.fromTo(image, { scale: 1.1, opacity: 0.65 }, { scale: 1, opacity: 1, duration: 0.75 }, 0);
-    timeline.fromTo(text, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.055 }, 0.08);
+    if (image) timeline.fromTo(image, { scale: 1.035, opacity: 0.75 }, { scale: 1, opacity: 1, duration: 0.9 }, 0);
+    timeline.fromTo(text, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, stagger: 0.045 }, 0.08);
     return () => { timeline.kill(); };
   }, [active]);
 
@@ -68,8 +82,27 @@ export function ServicesShowcase() {
             </article>
             {active < services.length - 1 && <div className="sequence-next"><span>{services[active + 1].number}</span><strong>{services[active + 1].title}</strong><span>{serviceCategories[active + 1]}</span></div>}
           </div>
-          <div className="showcase-foot"><span>Scroll to move through our capabilities</span><span>{String(active + 1).padStart(2, "0")} <i /> 06</span></div>
         </div>
+      </div>
+      <div className="service-mobile-list">
+        {services.map((item) => (
+          <article className="service-mobile-card" key={item.number} data-service={item.number}>
+            <div className="service-mobile-image">
+              <Image src={item.image} alt={item.imageAlt} fill sizes="100vw" />
+              <span className="feature-count">SUNRISE ENGINEERS · {item.number} / 06</span>
+            </div>
+            <div className="service-mobile-copy">
+              <div className="feature-copy-top"><span>Electrical solutions · Pune</span><span>Capability {item.number}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <div className="feature-services">
+                <span>Scope of service</span>
+                <ul>{item.items.map((serviceItem) => <li key={serviceItem}>{serviceItem}</li>)}</ul>
+              </div>
+              <a className="text-link" href="#contact">Discuss this service <span className="arrow">→</span></a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

@@ -16,7 +16,6 @@ export function HeroSection() {
         <h1>Powering<br />Maharashtra’s<br /><em>industry.</em></h1>
         <div className="hero-bottom"><p>Electrical infrastructure, renewable energy and technical services for the people who keep business moving.</p><div className="hero-actions"><a className="hero-cta-light" href="#contact">Start a conversation <span>↗</span></a><a className="hero-cta-outline" href="#services">Explore our services <span>↓</span></a></div></div>
       </div>
-      <a className="hero-index" href="#about">Scroll to discover <span>↓</span></a>
     </section>
   );
 }
