@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/hero-section";
 import { ServicesShowcase } from "@/components/services-showcase";
 import { ClientsMarquee } from "@/components/clients-marquee";
 import { IndustrialTransformerModel } from "@/components/industrial-transformer-model";
+import { WhySection } from "@/components/why-section";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -253,39 +254,7 @@ export default function LandingPage() {
 
       <ServicesShowcase />
 
-      <section className="why section-pad">
-        <div className="wrap why-grid">
-          <div className="why-copy">
-            <div className="eyebrow light"><span className="eyebrow-line" /> THE SUNRISE DIFFERENCE</div>
-            <h2>Why choose<br /><em>Sunrise?</em></h2>
-            <p className="why-intro">A dependable partner from the first conversation through commissioning and beyond.</p>
-            <ul className="why-list">
-              <li className="why-card"><span>01</span><div><h3>Quick, safe &amp; sure service</h3><p>24-hour emergency response for urgent electrical needs.</p></div></li>
-              <li className="why-card"><span>02</span><div><h3>Licensed &amp; compliant</h3><p>Government-licensed work guided by regulations and safety standards.</p></div></li>
-              <li className="why-card"><span>03</span><div><h3>Experienced professionals</h3><p>Skilled technicians with deep, hands-on industry experience.</p></div></li>
-              <li className="why-card"><span>04</span><div><h3>Quality materials &amp; equipment</h3><p>Carefully selected materials and current equipment for every project.</p></div></li>
-              <li className="why-card"><span>05</span><div><h3>Transparent pricing</h3><p>Competitive, straightforward pricing with no hidden surprises.</p></div></li>
-              <li className="why-card"><span>06</span><div><h3>Complete project management</h3><p>End-to-end handling from planning and execution to maintenance.</p></div></li>
-            </ul>
-            <a className="button button-lime" href="#contact">Let’s talk about your project <Arrow diagonal /></a>
-          </div>
-          <aside className="why-model-panel" aria-label="Interactive industrial transformer model">
-            <div className="why-model-topline">
-              <span><i /> INDUSTRIAL POWER SYSTEMS</span>
-              <span>ENGINEERING VIEW / 01</span>
-            </div>
-            <div className="why-model-stage">
-              <span className="why-model-axis" aria-hidden="true">X <i /> Y <i /> Z</span>
-              <IndustrialTransformerModel />
-              <span className="why-model-index" aria-hidden="true">SE<br />01</span>
-            </div>
-            <div className="why-model-caption">
-              <div><span>01</span><div><h3>Built for dependable power.</h3><p>Engineered details. Confident performance.</p></div></div>
-              <span className="why-model-hint">DRAG TO ROTATE <i aria-hidden="true">↗</i></span>
-            </div>
-          </aside>
-        </div>
-      </section>
+      <WhySection />
 
       <ClientsMarquee />
 

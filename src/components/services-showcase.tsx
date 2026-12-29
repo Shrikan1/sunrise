@@ -140,6 +140,30 @@ export function ServicesShowcase() {
       });
     });
 
+    media.add("(max-width: 760px)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>(".service-card", section);
+      cards.forEach((card, index) => {
+        const nextCard = cards[index + 1];
+        if (!nextCard) return;
+
+        gsap.fromTo(card,
+          { scale: 1 },
+          {
+            scale: 0.96,
+            transformOrigin: "top center",
+            ease: "none",
+            scrollTrigger: {
+              trigger: nextCard,
+              start: "top 78%",
+              end: `top ${getComputedStyle(nextCard).top}`,
+              scrub: 0.7,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+    });
+
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh, { once: true });
     const refreshFrame = requestAnimationFrame(refresh);
