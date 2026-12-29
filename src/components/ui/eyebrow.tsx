@@ -15,7 +15,7 @@ export function Eyebrow({
     >
       <span
         className={`inline-block h-2 w-2 shrink-0 rounded-full ${
-          light ? "bg-white" : "bg-ink"
+          light ? "bg-accent-bright" : "bg-accent"
         }`}
         aria-hidden="true"
       />

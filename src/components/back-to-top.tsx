@@ -67,7 +67,7 @@ export function BackToTop() {
               cy="24"
               r="21"
               fill="none"
-              stroke="#ffffff"
+              stroke="#f59e0b"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ pathLength: smoothProgress }}

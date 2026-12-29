@@ -51,7 +51,7 @@ export function Footer() {
                   className="h-8 w-8 shrink-0 object-contain"
                 />
                 <span className="font-display text-[22px] font-bold uppercase tracking-[-0.02em] text-ink">
-                  SUNRISE.
+                  SUNRISE<span className="text-accent">.</span>
                 </span>
               </a>
               <p className="mt-4 max-w-[260px] font-body text-[14px] font-medium leading-relaxed text-ink-heading">
@@ -169,7 +169,7 @@ export function Footer() {
           aria-hidden="true"
         >
           <span className="font-display text-[clamp(4.4rem,17.2vw,15.5rem)] font-bold uppercase leading-[0.78] tracking-[-0.03em] text-ink/85">
-            SUNRISE<span className="text-ink">.</span>
+            SUNRISE<span className="text-accent">.</span>
           </span>
         </div>
 

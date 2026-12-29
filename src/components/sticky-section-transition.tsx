@@ -31,7 +31,7 @@ export function StickyHeroWrapper({
   return (
     <div
       ref={sentinelRef}
-      className="sticky top-0 z-0 overflow-x-clip bg-dark-solid lg:top-[76px] lg:bg-canvas"
+      className="sticky top-0 z-0 overflow-x-clip bg-dark-solid"
     >
       <motion.div
         style={

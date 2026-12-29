@@ -57,7 +57,7 @@ export function ScrollytellingMission() {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: lineScale, transformOrigin: "0% 50%" }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-ink"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-accent"
         />
       )}
 

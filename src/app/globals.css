@@ -16,6 +16,9 @@
   --color-line-subtle: rgba(0, 0, 0, 0.10);
   --color-tint: rgba(0, 0, 0, 0.06);
   --color-tint-strong: rgba(86, 86, 86, 0.19);
+  --color-accent: #f59e0b;
+  --color-accent-bright: #fbbf24;
+  --color-accent-dark: #b45309;
 
   /* Typography */
   --font-display: var(--font-phudu), "Phudu", system-ui, sans-serif;
@@ -100,7 +103,7 @@
 
 .group:hover .outlined-index,
 .group:focus-within .outlined-index {
-  -webkit-text-stroke-color: rgba(0, 0, 0, 0.85);
+  -webkit-text-stroke-color: #f59e0b;
 }
 
 /* Hero display overlay blend */

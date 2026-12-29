@@ -23,8 +23,7 @@ export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
-  const [scrolled, setScrolled] = useState(false);
-  const [pastMobileHero, setPastMobileHero] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -33,13 +32,11 @@ export function Navbar() {
     restDelta: 0.001,
   });
 
-  // Deterministic scroll-spy (immune to sticky hero overlapping the viewport)
+  // Deterministic scroll-spy + transparent header state over the full-bleed hero
   const updateActiveFromScroll = useCallback(() => {
     const y = window.scrollY;
-    setScrolled(y > 16);
-    setPastMobileHero(y > Math.max(180, window.innerHeight - 120));
+    setPastHero(y > Math.max(180, window.innerHeight - 120));
 
-    // At the very bottom of the page, highlight Contact
     if (
       window.innerHeight + y >=
       document.documentElement.scrollHeight - 40
@@ -151,14 +148,10 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 w-full pt-4 pb-3 transition-colors duration-300 lg:sticky ${
-          pastMobileHero
+        className={`fixed inset-x-0 top-0 z-40 w-full pt-4 pb-3 transition-colors duration-300 ${
+          pastHero
             ? "border-b border-line bg-canvas/95 backdrop-blur-md"
             : "border-b border-transparent bg-transparent"
-        } ${
-          scrolled
-            ? "lg:border-line lg:bg-canvas/95 lg:backdrop-blur-md"
-            : "lg:border-transparent lg:bg-canvas"
         }`}
       >
         <a href="#main-content" className="skip-link">
@@ -166,7 +159,7 @@ export function Navbar() {
         </a>
 
         <div className="optik-container flex h-12 items-center justify-between gap-6">
-          {/* Left: Brand + Inline Section Links with animated layoutId underline */}
+          {/* Left: Brand + Inline Section Links */}
           <div className="flex items-center gap-10 lg:gap-14">
             <a
               href="#home"
@@ -185,14 +178,12 @@ export function Navbar() {
               />
               <span
                 className={`font-display text-[22px] font-bold uppercase leading-none tracking-[-0.02em] transition-colors duration-300 ${
-                  pastMobileHero ? "text-ink-heading" : "text-white"
-                } lg:text-ink-heading`}
+                  pastHero ? "text-ink-heading" : "text-white"
+                }`}
               >
                 SUNRISE
                 <span
-                  className={
-                    pastMobileHero ? "text-ink" : "text-amber-400 lg:text-ink"
-                  }
+                  className={pastHero ? "text-accent" : "text-accent-bright"}
                 >
                   .
                 </span>
@@ -211,7 +202,13 @@ export function Navbar() {
                     href={link.href}
                     onClick={(e) => navigateToSection(e, link.href)}
                     className={`relative py-2 font-display text-[14px] font-medium uppercase tracking-[0.03em] transition-colors duration-200 ${
-                      isActive ? "text-ink" : "text-ink-body hover:text-ink"
+                      pastHero
+                        ? isActive
+                          ? "text-ink"
+                          : "text-ink-body hover:text-ink"
+                        : isActive
+                          ? "text-white"
+                          : "text-white/75 hover:text-white"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -223,7 +220,9 @@ export function Navbar() {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink"
+                        className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full ${
+                          pastHero ? "bg-accent" : "bg-accent-bright"
+                        }`}
                       />
                     )}
                   </a>
@@ -232,7 +231,7 @@ export function Navbar() {
             </nav>
           </div>
 
-          {/* Right: Dual-circle tactile Phone Us CTA */}
+          {/* Right: Dual-circle tactile Phone Us CTA (adapts cleanly over dark hero vs light canvas) */}
           <motion.a
             href={`tel:${contact.phonePrimary}`}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
@@ -241,25 +240,47 @@ export function Navbar() {
             aria-label={`Call Sunrise Engineers at ${contact.phoneDisplay}`}
           >
             <span className="inline-flex items-center">
-              <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full bg-tint text-ink transition-all duration-200 ease-out group-hover:-translate-x-0.5 group-hover:bg-dark-surface group-hover:text-white">
+              <span
+                className={`relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full transition-all duration-200 ease-out group-hover:-translate-x-0.5 ${
+                  pastHero
+                    ? "bg-tint text-ink group-hover:bg-dark-surface group-hover:text-white"
+                    : "border border-white/25 bg-white/15 text-white backdrop-blur-md group-hover:bg-accent-bright group-hover:text-ink"
+                }`}
+              >
                 <IconPhone className="h-[18px] w-[18px] transition-transform duration-200 group-hover:rotate-12" />
                 <span
                   className="absolute right-1.5 top-1.5 flex h-2 w-2"
                   aria-hidden="true"
                 >
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
               </span>
-              <span className="-ml-3 inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-subtle bg-surface text-ink transition-transform duration-200 ease-out group-hover:translate-x-1">
+              <span
+                className={`-ml-3 inline-flex h-12 w-12 items-center justify-center rounded-full border transition-transform duration-200 ease-out group-hover:translate-x-1 ${
+                  pastHero
+                    ? "border-line-subtle bg-surface text-ink"
+                    : "border-white/20 bg-black/30 text-white backdrop-blur-md"
+                }`}
+              >
                 <IconChevronRight className="h-4 w-4" />
               </span>
             </span>
             <span className="flex flex-col leading-tight">
-              <span className="font-display text-[13px] font-semibold uppercase tracking-[0.02em] text-ink">
+              <span
+                className={`font-display text-[13px] font-semibold uppercase tracking-[0.02em] transition-colors ${
+                  pastHero ? "text-ink" : "text-white"
+                }`}
+              >
                 Phone Us
               </span>
-              <span className="font-body text-[14px] text-ink-body transition-colors group-hover:text-ink">
+              <span
+                className={`font-body text-[14px] transition-colors ${
+                  pastHero
+                    ? "text-ink-body group-hover:text-ink"
+                    : "text-white/80 group-hover:text-white"
+                }`}
+              >
                 {contact.phoneDisplay}
               </span>
             </span>
@@ -276,7 +297,7 @@ export function Navbar() {
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-300 md:hidden ${
-              pastMobileHero
+              pastHero
                 ? "bg-ink text-white"
                 : "border border-white/25 bg-black/25 text-white backdrop-blur-md"
             }`}
@@ -289,14 +310,12 @@ export function Navbar() {
           </motion.button>
         </div>
 
-        {/* Scroll-linked hairline reading progress bar */}
+        {/* Scroll-linked Sunrise Amber progress hairline */}
         <motion.div
           aria-hidden="true"
           style={{ scaleX, transformOrigin: "0% 50%" }}
-          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] transition-opacity duration-300 ${
-            pastMobileHero
-              ? "bg-ink/80 opacity-100"
-              : "opacity-0 lg:bg-ink/80 lg:opacity-100"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-accent transition-opacity duration-300 ${
+            pastHero ? "opacity-100" : "opacity-0"
           }`}
         />
       </header>
@@ -334,7 +353,7 @@ export function Navbar() {
                   className="h-8 w-8 shrink-0 object-contain"
                 />
                 <span className="font-display text-[20px] font-bold uppercase tracking-[-0.02em] text-ink">
-                  SUNRISE.
+                  SUNRISE<span className="text-accent">.</span>
                 </span>
               </a>
               <button
@@ -371,7 +390,12 @@ export function Navbar() {
                       isActive ? "text-ink" : "text-ink-body"
                     }`}
                   >
-                    <span>{link.label}</span>
+                    <span className="inline-flex items-center gap-3">
+                      {isActive && (
+                        <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+                      )}
+                      {link.label}
+                    </span>
                     <IconChevronRight className="h-5 w-5" />
                   </motion.a>
                 );
@@ -386,7 +410,7 @@ export function Navbar() {
                 href={`tel:${contact.phonePrimary}`}
                 className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-[10px] bg-dark-surface px-5 font-display text-[15px] uppercase text-white"
               >
-                <IconPhone className="h-4 w-4" />
+                <IconPhone className="h-4 w-4 text-accent-bright" />
                 <span>{contact.phoneDisplay}</span>
               </a>
               <p className="text-center font-body text-[14px] text-ink-body">

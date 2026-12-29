@@ -32,85 +32,98 @@ export default function HomePage() {
         {/* Non-sticky anchor sentinel at very top so #home URL & scroll-to-top always hit y=0 */}
         <div id="home" aria-hidden="true" className="h-0 w-0" />
 
-        {/* 1. HOME / HERO — Full-bleed bg on mobile, classic Optik split on desktop */}
+        {/* 1. HOME / HERO — Unified full-bleed golden-hour dark hero across mobile & desktop */}
         <StickyHeroWrapper>
           <section
             aria-label="Sunrise Engineers hero"
-            className="relative overflow-hidden bg-dark-solid lg:bg-canvas lg:pt-10 lg:pb-24"
+            className="relative overflow-hidden bg-dark-solid"
           >
-            {/* MOBILE / TABLET (< lg): Full-bleed edge-to-edge hero behind transparent navbar */}
-            <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-5 pb-10 pt-24 text-white sm:px-8 sm:pb-12 lg:hidden">
+            <div className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden pt-28 pb-10 text-white lg:pb-14">
               {/* Full-bleed sunrise power-tower background photo */}
               <Image
                 src="/images/optimized/hero-main.webp"
                 alt="High-voltage power transmission towers silhouetted at golden sunrise"
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 0px"
-                className="object-cover object-[38%_46%]"
+                sizes="100vw"
+                className="object-cover object-[38%_46%] lg:object-[50%_58%]"
               />
-              {/* High-contrast editorial scrim (WCAG >= 9:1) */}
+              {/* Editorial scrim keeping sky & sunrise radiant while guaranteeing >= 9:1 text contrast */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(8,14,22,0.28) 0%, rgba(8,14,22,0.06) 34%, rgba(8,14,22,0.52) 64%, rgba(8,12,18,0.95) 100%)",
+                    "linear-gradient(180deg, rgba(8,14,22,0.48) 0%, rgba(8,14,22,0.08) 34%, rgba(8,14,22,0.44) 64%, rgba(8,12,18,0.92) 100%)",
                 }}
               />
 
-              {/* Lower brand + value prop + thumb-friendly CTAs + trust bar */}
-              <div className="relative z-10 w-full">
-                <h1 className="font-display text-[clamp(4rem,18vw,6.4rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] text-white">
-                  SUNRISE
-                  <span className="ml-[0.02em] text-amber-400">.</span>
-                </h1>
+              {/* Single semantic responsive hero layout */}
+              <div className="optik-container relative z-10 w-full">
+                <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
+                  {/* Left / Primary: Giant SUNRISE. wordmark + amber hairline */}
+                  <div className="lg:col-span-7">
+                    <Eyebrow light className="mb-4 hidden lg:inline-flex">
+                      Govt. Licensed Electrical Contractor · Pune
+                    </Eyebrow>
+                    <h1 className="font-display text-[clamp(4rem,13.5vw,9.8rem)] font-bold uppercase leading-[0.84] tracking-[-0.025em] text-white">
+                      SUNRISE
+                      <span className="ml-[0.02em] text-accent-bright">.</span>
+                    </h1>
 
-                {/* Subtle brand hairline echoing the SE logo's amber & sky blue */}
-                <div
-                  aria-hidden="true"
-                  className="mt-3 h-[2px] w-20 rounded-full"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #fbbf24 0%, #38bdf8 100%)",
-                  }}
-                />
+                    {/* Signature brand hairline echoing the SE logo's amber & sky blue */}
+                    <div
+                      aria-hidden="true"
+                      className="mt-4 h-[3px] w-24 rounded-full lg:w-32"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, #fbbf24 0%, #38bdf8 100%)",
+                      }}
+                    />
 
-                <p className="mt-3 font-display text-[13px] font-medium uppercase tracking-[0.14em] text-white/95">
-                  Electrical &amp; Energy Infrastructure
-                </p>
+                    <p className="mt-3.5 font-display text-[13px] font-medium uppercase tracking-[0.16em] text-white/95 sm:text-[15px]">
+                      Electrical &amp; Energy Infrastructure
+                    </p>
+                  </div>
 
-                <p className="mt-3 max-w-[340px] font-body text-[15px] leading-[1.55] text-white/88">
-                  Industrial electrical, transformer care, solar systems &amp;
-                  MSEDCL approvals powering Maharashtra’s leading plants.
-                </p>
+                  {/* Right / Action column: Value prop + Magnetic CTAs */}
+                  <div className="lg:col-span-5 lg:pb-1">
+                    <p className="max-w-[440px] font-body text-[15px] leading-[1.6] text-white/88 sm:text-[18px]">
+                      Industrial electrical, transformer care, solar systems
+                      &amp; MSEDCL approvals powering Maharashtra’s leading
+                      plants.
+                    </p>
 
-                {/* Primary & secondary touch-friendly CTAs */}
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <OptikButton
-                    href="#services"
-                    variant="light"
-                    className="w-full sm:w-auto"
-                  >
-                    Explore Our Work
-                  </OptikButton>
-                  <a
-                    href={`tel:${contact.phonePrimary}`}
-                    className="inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-white/25 bg-white/10 px-5 font-display text-[13px] font-medium uppercase tracking-[0.04em] text-white backdrop-blur-md transition-colors hover:bg-white/20 sm:w-auto"
-                  >
-                    <IconPhone className="h-4 w-4 text-amber-300" />
-                    <span>Call {contact.phoneDisplay}</span>
-                  </a>
+                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                      <OptikButton
+                        href="#services"
+                        variant="light"
+                        className="w-full sm:w-auto lg:h-[58px] lg:pl-7 lg:pr-4"
+                      >
+                        Explore Our Work
+                      </OptikButton>
+                      <a
+                        href={`tel:${contact.phonePrimary}`}
+                        className="inline-flex h-[52px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-white/25 bg-white/10 px-5 font-display text-[13px] font-medium uppercase tracking-[0.04em] text-white backdrop-blur-md transition-colors hover:border-accent-bright hover:bg-white/20 sm:w-auto lg:h-[58px]"
+                      >
+                        <IconPhone className="h-4 w-4 text-accent-bright" />
+                        <span>Call {contact.phoneDisplay}</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Compact real-metrics trust bar */}
-                <div className="mt-6 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-4 text-center">
+                {/* Unified bottom real-metrics trust bar */}
+                <div className="mt-8 grid grid-cols-3 divide-x divide-white/15 border-t border-white/15 pt-5 lg:mt-10 lg:flex lg:items-center lg:gap-12 lg:divide-x-0">
                   {stats.map((stat) => (
-                    <div key={stat.label} className="px-2">
-                      <div className="font-display text-[20px] font-bold leading-none text-white">
+                    <div
+                      key={stat.label}
+                      className="px-2 text-center lg:flex lg:items-baseline lg:gap-3 lg:px-0 lg:text-left"
+                    >
+                      <div className="font-display text-[22px] font-bold leading-none text-white lg:text-[28px]">
                         {stat.value}
                       </div>
-                      <p className="mt-1 font-body text-[11px] leading-tight text-white/78">
+                      <p className="mt-1 font-body text-[11px] leading-tight text-white/78 lg:mt-0 lg:text-[14px]">
                         {stat.label.replace(" of field ", " ")}
                       </p>
                     </div>
@@ -118,58 +131,11 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-
-            {/* DESKTOP (lg+): Classic Optik light asymmetric cutout hero */}
-            <div className="optik-container relative hidden lg:block">
-              <div className="relative min-h-[720px]">
-                {/* Right cutout architectural substation seamlessly blended on #f7f7f7 */}
-                <div className="absolute right-[-4%] top-0 aspect-[4/3] w-[74%] max-w-[980px]">
-                  <Image
-                    src="/images/generated/hero-substation-cutout.webp"
-                    alt="Modern high-voltage industrial electrical substation pavilion"
-                    fill
-                    priority
-                    sizes="72vw"
-                    className="object-contain object-right-bottom"
-                  />
-                </div>
-
-                {/* Left column intro + CTA */}
-                <div className="relative z-10 max-w-[460px] pt-20 xl:pt-24">
-                  <Eyebrow className="sm:text-[14px]">
-                    Govt. Licensed Contractor · Pune
-                  </Eyebrow>
-                  <p className="mt-5 font-body text-[21px] leading-[1.55] text-ink-heading xl:text-[23px]">
-                    Safe, reliable electrical infrastructure, transformer care,
-                    solar power systems, and utility approvals powering
-                    Maharashtra’s leading industries.
-                  </p>
-                  <div className="mt-9">
-                    <OptikButton
-                      href="#services"
-                      className="h-[62px] pl-7 pr-4 text-[15px]"
-                    >
-                      Explore Our Work
-                    </OptikButton>
-                  </div>
-                </div>
-
-                {/* Giant full-width display H1 anchored along bottom overlapping cutout */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20">
-                  <h1 className="hero-wordmark-blend font-display text-[clamp(3.6rem,13vw,11.2rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] select-none">
-                    SUNRISE<span className="ml-[0.02em] text-ink">.</span>
-                  </h1>
-                  <p className="mt-2 font-display text-[clamp(1rem,1.8vw,1.4rem)] font-medium uppercase tracking-[0.14em] text-ink-heading">
-                    Electrical &amp; Energy Infrastructure
-                  </p>
-                </div>
-              </div>
-            </div>
           </section>
         </StickyHeroWrapper>
 
         {/* Opaque overlapping surface that physically slides up over the sticky Hero (no white lip) */}
-        <div className="relative z-10 rounded-t-[24px] bg-canvas shadow-[0_-20px_50px_rgba(0,0,0,0.22)] lg:rounded-t-none lg:shadow-none">
+        <div className="relative z-10 rounded-t-[24px] bg-canvas shadow-[0_-20px_50px_rgba(0,0,0,0.28)] lg:rounded-t-[32px]">
           {/* 2. ANGLED DARK PARTNER MARQUEE */}
           <PartnerMarquee />
 

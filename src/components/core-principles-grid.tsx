@@ -61,7 +61,7 @@ function PrincipleCard({
           aria-hidden="true"
           style={{ scaleX: lineScale, transformOrigin: "0% 50%" }}
           className={`pointer-events-none absolute inset-x-0 top-0 z-20 h-[3px] ${
-            value.isDark ? "bg-white" : "bg-ink"
+            value.isDark ? "bg-accent-bright" : "bg-accent"
           }`}
         />
       )}

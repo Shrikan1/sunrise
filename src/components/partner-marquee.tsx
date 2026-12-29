@@ -5,13 +5,13 @@ export function PartnerMarquee() {
   const repeated = [...clients, ...clients];
 
   return (
-    <div className="relative z-20 mt-0 overflow-x-clip lg:-mt-14 lg:py-4">
+    <div className="relative z-20 mt-0 overflow-x-clip">
       <section
         aria-label="Trusted industrial clients"
-        className="w-full overflow-hidden rounded-t-[24px] bg-dark-solid py-12 text-white lg:-ml-[2%] lg:w-[104%] lg:rounded-none lg:bg-dark-surface lg:py-16 lg:-rotate-1"
+        className="w-full overflow-hidden rounded-t-[24px] bg-dark-solid py-12 text-white lg:rounded-t-[32px] lg:py-16"
       >
         {/* Keep inner content level relative to the band */}
-        <div className="optik-container lg:rotate-1">
+        <div className="optik-container">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="font-display text-[clamp(1.6rem,2.5vw,2.15rem)] font-semibold uppercase leading-[1.15] text-white">
