@@ -100,69 +100,37 @@ export function ServicesShowcase() {
     });
 
     /* ── MOBILE: stacking cards ─────────────────────────────────────── */
-    media.add("(max-width: 760px)", () => {
+    media.add("(max-width: 480px)", () => {
       const cards = gsap.utils.toArray<HTMLElement>(".service-card", section);
 
-      cards.forEach((card, i) => {
-        const nextCard = cards[i + 1];
+      /* Fixed top values matching the CSS nth-child fallback */
+      const TOP_BASE = 68;
+      const TOP_STEP = 14;
 
-        /* Assign sticky top via inline style (matches CSS nth-child fallback) */
-        card.style.top    = `${STACK_TOP_BASE + i * STACK_TOP_STEP}px`;
+      cards.forEach((card, i) => {
+        /* Set inline top + z-index to match the CSS declarations */
+        card.style.top    = `${TOP_BASE + i * TOP_STEP}px`;
         card.style.zIndex = String(i + 1);
 
+        const nextCard = cards[i + 1];
         if (!nextCard || reduced) return;
-
-        /* Scale + dim the card as the NEXT card scrolls over it */
-        const scaleEnd  = STACK_SCALE_END - i * 0.012; // subtle progression
-        const alphaEnd  = 0.68;
 
         gsap.fromTo(card,
           { scale: 1, opacity: 1, transformOrigin: "top center" },
           {
-            scale: scaleEnd,
-            opacity: alphaEnd,
+            scale: STACK_SCALE_END - i * 0.012,
+            opacity: 0.72,
             ease: "none",
             scrollTrigger: {
               trigger: nextCard,
-              start: "top 85%",
-              end:   `top ${STACK_TOP_BASE + i * STACK_TOP_STEP}px`,
+              start: "top 88%",
+              end:   `top ${TOP_BASE + i * TOP_STEP}px`,
               scrub: 0.6,
               invalidateOnRefresh: true,
             },
           },
         );
       });
-
-      /* clip-path reveal on mobile */
-      if (!reduced) {
-        cards.forEach((card) => {
-          const frame = card.querySelector<HTMLElement>(".service-card-image");
-          if (!frame) return;
-          gsap.fromTo(frame,
-            { clipPath: "inset(0 0 100% 0)" },
-            {
-              clipPath: "inset(0 0 0% 0)", ease: "none",
-              scrollTrigger: {
-                trigger: frame,
-                start: "top 92%",
-                end:   "top 55%",
-                scrub: 0.7,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-          const img = frame.querySelector<HTMLElement>("img");
-          if (img) {
-            gsap.fromTo(img,
-              { scale: 1.1 },
-              {
-                scale: 1, ease: "none",
-                scrollTrigger: { trigger: frame, start: "top 92%", end: "top 55%", scrub: 0.7, invalidateOnRefresh: true },
-              },
-            );
-          }
-        });
-      }
     });
 
     const refresh = () => ScrollTrigger.refresh();
