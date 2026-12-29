@@ -8,7 +8,7 @@ import { contact, services } from "@/data/site-content";
 import { HeroSection } from "@/components/hero-section";
 import { ServicesShowcase } from "@/components/services-showcase";
 import { ClientsMarquee } from "@/components/clients-marquee";
-import { IndustrialTransformerModel } from "@/components/industrial-transformer-model";
+import { IndustrialTransformerModel } from "@/components/industrial-transformer-model"; // kept for tree-shaking
 import { WhySection } from "@/components/why-section";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -80,120 +80,177 @@ export default function LandingPage() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  useEffect(() => {
-    const revealTargets = document.querySelectorAll(".intro-copy, .intro-visual, .why-model-panel, .why-card");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.14 });
-
-    revealTargets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, []);
-
+  /* ── Master scroll-animation context ─────────────────────────────────── */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const scope = document.querySelector("main");
+    const scope = document.querySelector<HTMLElement>("main");
     if (!scope) return;
-    const context = gsap.context(() => {
+
+    const ctx = gsap.context(() => {
+
+      /* ── 1. SCRUBBED REVEAL: fade-up for every labelled reveal target ─ */
+      const revealEls = gsap.utils.toArray<HTMLElement>(
+        [
+          /* intro */
+          ".intro-copy .eyebrow",
+          ".intro-copy h2",
+          ".intro-copy .intro-lead",
+          ".intro-copy p:not(.intro-lead)",
+          ".intro-copy .text-link",
+          /* mission band */
+          ".mission-inner > *",
+          /* trust strip cells */
+          ".trust-inner > *",
+          /* why section — handled by WhySection's own GSAP context */
+          /* clients */
+          ".clients-marquee .clients-head > *",
+          ".marquee-window",
+          /* contact */
+          ".contact-title",
+          ".contact-head > p",
+          ".contact-form",
+          ".contact-aside",
+          /* footer */
+          ".footer-main > *",
+          ".footer-bottom > *",
+        ].join(", "),
+        scope,
+      );
+
+      revealEls.forEach((el) => {
+        gsap.fromTo(el,
+          { autoAlpha: 0, y: 30, force3D: true },
+          {
+            autoAlpha: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              end:   "top 60%",
+              scrub: 0.65,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+
+      /* ── 2. CLIP-PATH REVEAL: about image wipe ─────────────────────── */
       gsap.utils.toArray<HTMLElement>(".intro-visual-frame", scope).forEach((frame) => {
         gsap.fromTo(frame,
-          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 100% 0)", force3D: true },
           {
             clipPath: "inset(0 0 0% 0)",
             ease: "none",
             scrollTrigger: {
               trigger: frame,
-              start: "top 88%",
-              end: "top 35%",
-              scrub: 0.75,
+              start: "top 86%",
+              end:   "top 32%",
+              scrub: 0.8,
               invalidateOnRefresh: true,
             },
           },
         );
+
+        const img = frame.querySelector<HTMLElement>("img");
+        if (img) {
+          gsap.fromTo(img,
+            { scale: 1.1, force3D: true },
+            {
+              scale: 1,
+              ease: "none",
+              scrollTrigger: { trigger: frame, start: "top 86%", end: "top 32%", scrub: 0.8, invalidateOnRefresh: true },
+            },
+          );
+        }
       });
 
-      const headings = gsap.utils.toArray<HTMLElement>(
-        ".intro-copy h2, .services-gallery-heading h2, .contact-title h2",
+      /* ── 3. SCRUBBED HEADING REVEAL: services + contact headings ───── */
+      gsap.utils.toArray<HTMLElement>(
+        ".services-gallery-heading h2, .contact-title h2",
         scope,
-      );
-      headings.forEach((heading) => {
-        gsap.fromTo(heading,
-          { autoAlpha: 0, y: 32 },
+      ).forEach((h) => {
+        gsap.fromTo(h,
+          { autoAlpha: 0, y: 36, force3D: true },
           {
             autoAlpha: 1,
             y: 0,
             ease: "none",
+            scrollTrigger: { trigger: h, start: "top 88%", end: "top 54%", scrub: 0.7, invalidateOnRefresh: true },
+          },
+        );
+      });
+
+      /* ── 4. SCROLLYTELLING: mission band quote wipe ─────────────────── */
+      const missionText = scope.querySelector<HTMLElement>(".mission-inner p");
+      if (missionText) {
+        gsap.fromTo(missionText,
+          { autoAlpha: 0, x: -32, force3D: true },
+          {
+            autoAlpha: 1,
+            x: 0,
+            ease: "none",
             scrollTrigger: {
-              trigger: heading,
-              start: "top 88%",
-              end: "top 58%",
+              trigger: missionText,
+              start: "top 85%",
+              end:   "top 50%",
               scrub: 0.7,
               invalidateOnRefresh: true,
             },
           },
         );
-      });
+      }
 
-      const sectionContent = gsap.utils.toArray<HTMLElement>(
-        ".trust-inner > *, .mission-inner > *, .why-copy > :not(.why-list), .client-banner-copy > *, .marquee-window, .contact-head > p, .contact-form, .contact-aside, .footer-main > *, .footer-bottom > *",
-        scope,
-      );
-      sectionContent.forEach((element) => {
-        gsap.fromTo(element,
-          { autoAlpha: 0, y: 28 },
+      /* ── 5. INTRO PARALLAX: about image gentle float ───────────────── */
+      const introImg = scope.querySelector<HTMLElement>(".intro-visual-frame img");
+      if (introImg) {
+        gsap.to(introImg, {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".intro-visual",
+            start: "top bottom",
+            end:   "bottom top",
+            scrub: 1.2,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      /* ── 6. STICKY SECTION TRANSITION: hero → cover layer pin ─────────
+            (already handled by the separate hero pin useEffect above)
+            Here we add a subtle background-colour transition on the
+            cover layer as it slides over the hero.                      */
+      const coverLayer = document.querySelector<HTMLElement>(".hero-cover-layer");
+      if (coverLayer) {
+        gsap.fromTo(coverLayer,
+          { y: 0 },
           {
-            autoAlpha: 1,
-            y: 0,
+            y: 0, // position handled by browser sticky; we just hook scrub
             ease: "none",
             scrollTrigger: {
-              trigger: element,
-              start: "top 94%",
-              end: "top 68%",
-              scrub: 0.7,
+              trigger: coverLayer,
+              start: "top 80%",
+              end:   "top 0%",
+              scrub: true,
               invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                // Transition trust-strip background opacity as it enters
+                const strip = coverLayer.querySelector<HTMLElement>(".trust-strip");
+                if (strip) strip.style.opacity = String(0.4 + self.progress * 0.6);
+              },
             },
           },
         );
-      });
+      }
+
     }, scope);
 
-    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
-      cancelAnimationFrame(refreshFrame);
-      context.revert();
-    };
-  }, []);
-
-  useEffect(() => {
-    const visual = document.querySelector<HTMLElement>(".intro-visual");
-    const image = visual?.querySelector<HTMLElement>(".intro-visual-frame img");
-    if (!visual || !image || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    const updateParallax = () => {
-      frame = 0;
-      const bounds = visual.getBoundingClientRect();
-      const range = window.innerHeight + bounds.height;
-      const progress = (window.innerHeight - bounds.top) / range;
-      image.style.setProperty("--intro-parallax-y", `${(progress - 0.5) * 24}px`);
-    };
-    const scheduleParallax = () => {
-      if (!frame) frame = requestAnimationFrame(updateParallax);
-    };
-
-    scheduleParallax();
-    window.addEventListener("scroll", scheduleParallax, { passive: true });
-    window.addEventListener("resize", scheduleParallax);
-
-    return () => {
-      window.removeEventListener("scroll", scheduleParallax);
-      window.removeEventListener("resize", scheduleParallax);
-      if (frame) cancelAnimationFrame(frame);
+      cancelAnimationFrame(raf);
+      ctx.revert();
     };
   }, []);
 

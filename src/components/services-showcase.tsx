@@ -1,259 +1,290 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { services } from "@/data/site-content";
 
-gsap.registerPlugin(ScrollTrigger);
+/* ─── layout constants ──────────────────────────────────────────────────── */
+const CARD_W        = 300;   // px — collapsed card width
+const CARD_H        = 400;   // px — card height
+const PEEK_OFFSET   = 18;    // px — right-edge peek per card in stacked state
+const EXPANDED_GAP  = 24;    // px — gap between cards when spread
+
+/* Per-card depth step in stacked state */
+const STACK_SCALE  = (i: number, total: number) => 1 - (total - 1 - i) * 0.028;
+const STACK_Y      = (i: number, total: number) => (total - 1 - i) * 6;   // slight rise
+const STACK_BRIGHT = (i: number, total: number) => 1 - (total - 1 - i) * 0.08;
+
+/* Per-card x position when expanded — centred in viewport */
+function expandedX(index: number, total: number, cardW: number, gap: number): number {
+  const totalWidth = total * cardW + (total - 1) * gap;
+  const startX     = -totalWidth / 2 + cardW / 2;
+  return startX + index * (cardW + gap);
+}
+
+/* spring config matching the spec */
+const SPRING = { type: "spring" as const, stiffness: 260, damping: 24 };
+
+/* accent colours per service (matches existing site palette) */
+const ACCENTS = [
+  { bg: "#153c32", badge: "#d5f36b", text: "#fff" },
+  { bg: "#2d4a3e", badge: "#d5f36b", text: "#fff" },
+  { bg: "#1e3d2a", badge: "#d5f36b", text: "#fff" },
+  { bg: "#1a3540", badge: "#d5f36b", text: "#fff" },
+  { bg: "#2a3828", badge: "#d5f36b", text: "#fff" },
+  { bg: "#322840", badge: "#d5f36b", text: "#fff" },
+];
 
 export function ServicesShowcase() {
-  const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [expanded,         setExpanded]         = useState(false);
+  const [selectedService,  setSelectedService]  = useState<(typeof services)[number] | null>(null);
+  const dialogRef  = useRef<HTMLDialogElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const reduced    = useReducedMotion();
 
+  const total = services.length;
+
+  /* ── dialog open/close ─────────────────────────────────────────────── */
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (selectedService && !dialog.open) dialog.showModal();
-    else if (!selectedService && dialog.open) dialog.close();
+    const d = dialogRef.current;
+    if (!d) return;
+    if (selectedService && !d.open) d.showModal();
+    else if (!selectedService && d.open) d.close();
   }, [selectedService]);
 
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!section || !viewport || !track || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* ── close dialog on backdrop click ───────────────────────────────── */
+  function handleDialogClick(e: React.MouseEvent<HTMLDialogElement>) {
+    if (e.target === e.currentTarget) e.currentTarget.close();
+  }
 
-    const media = gsap.matchMedia();
-    media.add("(min-width: 901px)", () => {
-      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-      if (distance() <= 0) return;
+  /* ── keyboard: Escape closes dialog ───────────────────────────────── */
+  function handleDialogKey(e: React.KeyboardEvent<HTMLDialogElement>) {
+    if (e.key === "Escape") { e.preventDefault(); e.currentTarget.close(); }
+  }
 
-      const horizontalStory = gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: section,
-          pinSpacing: true,
-          scrub: 0.85,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
+  /* ── expanded x positions ──────────────────────────────────────────── */
+  const getX = (i: number) =>
+    expanded ? expandedX(i, total, CARD_W, EXPANDED_GAP) : PEEK_OFFSET * i;
 
-      const imageFrames = gsap.utils.toArray<HTMLElement>(".service-card-image", section);
-      imageFrames.forEach((frame, index) => {
-        const revealScroll = {
-          trigger: frame,
-          ...(index >= 3 ? { containerAnimation: horizontalStory } : {}),
-          start: index >= 3 ? "left right" : "top 88%",
-          end: index >= 3 ? "left 38%" : "top 42%",
-          scrub: 0.7,
-          invalidateOnRefresh: true,
-        };
+  /* ── stacked state values ──────────────────────────────────────────── */
+  const getScale  = (i: number) => (!expanded && !reduced) ? STACK_SCALE(i, total)  : 1;
+  const getY      = (i: number) => (!expanded && !reduced) ? STACK_Y(i, total)      : 0;
+  const getBright = (i: number) => (!expanded && !reduced) ? STACK_BRIGHT(i, total) : 1;
 
-        gsap.fromTo(frame,
-          { clipPath: "inset(0 0 100% 0 round 0px)" },
-          {
-            clipPath: "inset(0 0 0% 0 round 0px)",
-            ease: "none",
-            scrollTrigger: { ...revealScroll },
-          },
-        );
-
-        const image = frame.querySelector<HTMLElement>("img");
-        if (image) {
-          gsap.fromTo(image,
-            { scale: 1.12 },
-            {
-              scale: 1,
-              ease: "none",
-              scrollTrigger: { ...revealScroll },
-            },
-          );
-        }
-
-        const copy = frame.parentElement?.querySelector<HTMLElement>(".service-card-copy");
-        if (copy) {
-          gsap.fromTo(copy,
-            { autoAlpha: 0, y: 24 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: copy,
-                containerAnimation: horizontalStory,
-                start: "left right",
-                end: "left 58%",
-                scrub: 0.7,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        }
-      });
-    });
-
-    media.add("(max-width: 900px)", () => {
-      gsap.utils.toArray<HTMLElement>(".service-card-image", section).forEach((frame) => {
-        gsap.fromTo(frame,
-          { clipPath: "inset(0 0 100% 0 round 0px)" },
-          {
-            clipPath: "inset(0 0 0% 0 round 0px)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top 88%",
-              end: "top 42%",
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>(".service-card-copy", section).forEach((copy) => {
-        gsap.fromTo(copy,
-          { autoAlpha: 0, y: 24 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: copy,
-              start: "top 92%",
-              end: "top 65%",
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-    });
-
-    media.add("(max-width: 760px)", () => {
-      const cards = gsap.utils.toArray<HTMLElement>(".service-card", section);
-      cards.forEach((card, index) => {
-        const nextCard = cards[index + 1];
-        if (!nextCard) return;
-
-        gsap.fromTo(card,
-          { scale: 1 },
-          {
-            scale: 0.96,
-            transformOrigin: "top center",
-            ease: "none",
-            scrollTrigger: {
-              trigger: nextCard,
-              start: "top 78%",
-              end: `top ${getComputedStyle(nextCard).top}`,
-              scrub: 0.7,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-    });
-
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh, { once: true });
-    const refreshFrame = requestAnimationFrame(refresh);
-    return () => {
-      cancelAnimationFrame(refreshFrame);
-      window.removeEventListener("load", refresh);
-      media.revert();
-    };
-  }, []);
+  /* collapsed deck total width = card + (n-1)*peek */
+  const deckWidth = CARD_W + (total - 1) * PEEK_OFFSET;
 
   return (
-    <section className="services-showcase" id="services" ref={sectionRef}>
+    <section
+      className="svc-section"
+      id="services"
+      ref={sectionRef}
+      aria-label="Our Services"
+    >
+      {/* ── heading ────────────────────────────────────────────────────── */}
       <div className="wrap">
-        <div className="services-gallery-heading">
-          <h2>Our <em>Services.</em></h2>
-        </div>
-
-        <div className="service-scroll-viewport" ref={viewportRef}>
-        <div className="service-grid" ref={trackRef}>
-          {services.map((service, index) => (
-            <article className="service-card" key={service.number}>
-              <div className="service-card-image">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  fill
-                  sizes="(min-width: 1200px) 30vw, (min-width: 640px) 45vw, 100vw"
-                  priority={index === 0}
-                />
-                <span className="service-image-shade" aria-hidden="true" />
-                <button
-                  className="service-view"
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-label={`View ${service.title} details`}
-                  onClick={() => setSelectedService(service)}
-                >
-                  VIEW
-                </button>
-              </div>
-              <div className="service-card-copy">
-                <span>{service.number}</span>
-                <h3>{service.title}</h3>
-                <span className="service-card-arrow" aria-hidden="true">↗</span>
-              </div>
-            </article>
-          ))}
-        </div>
+        <div className="svc-heading">
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            What we do
+          </div>
+          <h2 className="svc-h2">Our <em>Services.</em></h2>
+          <p className="svc-sub">
+            Six capabilities, one contractor — from first spark to final sign-off.
+          </p>
         </div>
       </div>
 
+      {/* ── deck container ─────────────────────────────────────────────── */}
+      {/*
+        Height is fixed to CARD_H so the page never shifts.
+        When expanded the cards overflow horizontally inside a scroll wrapper.
+        We use overflow-x:auto on the outer container when expanded.
+      */}
+      <div
+        className={`svc-deck-outer${expanded ? " is-expanded" : ""}`}
+        aria-label={expanded ? "Expanded service cards" : "Service card deck"}
+      >
+        {/* scroll container — only scrollable when expanded */}
+        <div
+          className="svc-deck-scroll"
+          style={{
+            /* give the scroll container a minimum width when expanded */
+            minWidth: expanded
+              ? total * CARD_W + (total - 1) * EXPANDED_GAP
+              : deckWidth,
+          }}
+        >
+          {/* interaction trigger — covers the whole deck */}
+          <button
+            className="svc-deck-trigger"
+            aria-expanded={expanded}
+            aria-label={expanded ? "Collapse service cards" : "Expand service cards"}
+            onClick={() => setExpanded((p) => !p)}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setExpanded((p) => !p); }}
+            tabIndex={0}
+          />
+
+          {/* cards */}
+          {services.map((service, i) => {
+            const accent = ACCENTS[i % ACCENTS.length];
+            return (
+              <motion.article
+                key={service.number}
+                className="svc-card"
+                style={{
+                  width:  CARD_W,
+                  height: CARD_H,
+                  zIndex: expanded ? i + 1 : total - i,
+                  /* position within the deck */
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  originX: 0.5,
+                  originY: 1,
+                }}
+                animate={{
+                  x:          getX(i),
+                  scale:      getScale(i),
+                  y:          getY(i),
+                  filter:     `brightness(${getBright(i)})`,
+                }}
+                transition={reduced ? { duration: 0 } : SPRING}
+                tabIndex={expanded ? 0 : i === 0 ? 0 : -1}
+                aria-label={`${service.number} — ${service.title}`}
+                onKeyDown={(e) => {
+                  if (!expanded) return;
+                  if (e.key === "Enter" || e.key === " ") setSelectedService(service);
+                }}
+                onClick={(e) => {
+                  /* If not expanded, the outer button handles expand */
+                  if (!expanded) return;
+                  e.stopPropagation();
+                  setSelectedService(service);
+                }}
+                whileHover={expanded ? { y: -6, transition: { duration: 0.2 } } : {}}
+              >
+                {/* photo */}
+                <div className="svc-card-photo">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes={`${CARD_W}px`}
+                    style={{ objectFit: "cover" }}
+                    priority={i === 0}
+                  />
+                  <div className="svc-card-shade" />
+                </div>
+
+                {/* content */}
+                <div className="svc-card-content" style={{ background: accent.bg }}>
+                  <span
+                    className="svc-card-badge"
+                    style={{ background: accent.badge, color: "#17231f" }}
+                  >
+                    {service.number}
+                  </span>
+                  <h3 className="svc-card-title" style={{ color: accent.text }}>
+                    {service.title}
+                  </h3>
+                  <p className="svc-card-desc" style={{ color: `${accent.text}99` }}>
+                    {service.description}
+                  </p>
+
+                  {/* view button — only visible when expanded */}
+                  <motion.button
+                    className="svc-card-view"
+                    onClick={(e) => { e.stopPropagation(); setSelectedService(service); }}
+                    animate={{ opacity: expanded ? 1 : 0, y: expanded ? 0 : 8 }}
+                    transition={{ duration: 0.18, delay: expanded ? 0.12 + i * 0.04 : 0 }}
+                    tabIndex={expanded ? 0 : -1}
+                    aria-label={`View details for ${service.title}`}
+                  >
+                    View details ↗
+                  </motion.button>
+                </div>
+
+                {/* peek label — only visible in stacked state */}
+                {!expanded && i > 0 && (
+                  <div
+                    className="svc-card-peek-label"
+                    aria-hidden="true"
+                    style={{ color: accent.badge }}
+                  >
+                    {service.number}
+                  </div>
+                )}
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── expand / collapse hint ─────────────────────────────────────── */}
+      <div className="wrap">
+        <button
+          className="svc-toggle-hint"
+          onClick={() => setExpanded((p) => !p)}
+          aria-label={expanded ? "Collapse service cards" : "Expand to see all services"}
+        >
+          <span className="svc-toggle-icon" aria-hidden="true">
+            {expanded ? "✕" : "⊞"}
+          </span>
+          {expanded ? "Collapse" : "Explore all services"}
+        </button>
+      </div>
+
+      {/* ── detail dialog ──────────────────────────────────────────────── */}
       <dialog
         className="service-dialog"
         ref={dialogRef}
-        aria-labelledby="service-dialog-title"
+        aria-labelledby="svc-dialog-title"
         onClose={() => setSelectedService(null)}
-        onCancel={(event) => {
-          event.preventDefault();
-          event.currentTarget.close();
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            event.currentTarget.close();
-          }
-        }}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
+        onCancel={(e) => { e.preventDefault(); e.currentTarget.close(); }}
+        onKeyDown={handleDialogKey}
+        onClick={handleDialogClick}
       >
         {selectedService && (
           <div className="service-dialog-layout">
             <div className="service-dialog-image">
-              <Image src={selectedService.image} alt={selectedService.imageAlt} fill sizes="(max-width: 760px) 100vw, 38vw" />
+              <Image
+                src={selectedService.image}
+                alt={selectedService.imageAlt}
+                fill
+                sizes="(max-width: 760px) 100vw, 38vw"
+                style={{ objectFit: "cover" }}
+              />
               <span>{selectedService.number} / 06 · SUNRISE ENGINEERS</span>
             </div>
             <div className="service-dialog-copy">
-              <button className="service-dialog-close" type="button" aria-label="Close service details" onClick={() => dialogRef.current?.close()}>
+              <button
+                className="service-dialog-close"
+                type="button"
+                aria-label="Close service details"
+                onClick={() => dialogRef.current?.close()}
+              >
                 <span aria-hidden="true">×</span>
               </button>
-              <div className="eyebrow"><span className="eyebrow-line" /> CAPABILITY {selectedService.number}</div>
-              <h3 id="service-dialog-title">{selectedService.title}</h3>
+              <div className="eyebrow">
+                <span className="eyebrow-line" /> CAPABILITY {selectedService.number}
+              </div>
+              <h3 id="svc-dialog-title">{selectedService.title}</h3>
               <p>{selectedService.description}</p>
               <div className="service-dialog-scope">
                 <span>Scope of service</span>
                 <ul>
-                  {selectedService.items.map((item) => <li key={item}>{item}</li>)}
+                  {selectedService.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
                 </ul>
               </div>
-              <a className="button button-lime" href="#contact" onClick={() => dialogRef.current?.close()}>
+              <a
+                className="button button-lime"
+                href="#contact"
+                onClick={() => dialogRef.current?.close()}
+              >
                 Discuss this service <span aria-hidden="true">↗</span>
               </a>
             </div>

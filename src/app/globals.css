@@ -1449,322 +1449,656 @@
   .service-card-image{aspect-ratio:1.12}
 }
 
+
+
+
+
+
 /* ═══════════════════════════════════════════════════════════════════════════
-   WHY SPLIT SECTION — dark forest-green split-screen with ISO build-up
+   WHS — Why choose Sunrise?  Simple · minimal · premium
    ═══════════════════════════════════════════════════════════════════════════ */
-.why-split{
-  background:#0f291e;
-  color:#fff;
-  position:relative;
-  overflow:hidden;
-}
-.why-split::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(ellipse 60% 50% at 72% 48%, rgba(184,232,88,.06) 0%, transparent 68%),
-    radial-gradient(ellipse 40% 60% at 15% 80%, rgba(184,232,88,.04) 0%, transparent 60%);
-  pointer-events:none;
+
+/* ── Section ────────────────────────────────────────────────────────────── */
+.whs {
+  background: #edeeed;
+  padding: clamp(80px, 9vw, 120px) 0 clamp(64px, 7vw, 96px);
+  overflow: hidden;
 }
 
-.why-split-inner{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:clamp(32px,5vw,80px);
-  align-items:center;
+/* ── Header row ─────────────────────────────────────────────────────────── */
+.whs-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(36px, 4.5vw, 56px);
 }
 
-/* ── Left column ─────────────────────────────────────────────────────────── */
-.why-split-header{
-  margin-bottom:38px;
+.whs-eyebrow {
+  font: 700 11px / 1 var(--font-display);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #6a7a5e;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
-.why-split .eyebrow.light{
-  color:rgba(255,255,255,.52);
-  font-size:9px;
-}
-.why-split h2{
-  font:500 clamp(42px,4.8vw,66px)/1.06 var(--font-display);
-  letter-spacing:-.07em;
-  margin:18px 0 18px;
-}
-.why-split h2 em{
-  font-style:normal;
-  color:#b8e858;
-}
-.why-split-intro{
-  font-size:14px;
-  color:rgba(255,255,255,.62);
-  line-height:1.72;
-  max-width:38ch;
-  margin:0;
+.whs-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: #9abe3a;
+  flex-shrink: 0;
 }
 
-/* ── List ──────────────────────────────────────────────────────────────────*/
-.why-split-list{
-  list-style:none;
-  padding:0;
-  margin:0 0 36px;
-  border-top:1px solid rgba(255,255,255,.12);
+/* H2 — matches site's section heading scale exactly */
+.whs-h2 {
+  font: 500 clamp(48px, 5.6vw, 72px) / 1.06 var(--font-display);
+  letter-spacing: -.07em;
+  color: #17231f;
+  margin: 0;
 }
-.why-split-item{
-  display:grid;
-  grid-template-columns:38px 1fr 24px;
-  gap:14px;
-  align-items:start;
-  padding:16px 0;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  cursor:pointer;
-  user-select:none;
-  transition:background .2s;
-  position:relative;
-}
-.why-split-item::before{
-  content:"";
-  position:absolute;
-  left:-16px;
-  right:-16px;
-  top:0;
-  bottom:0;
-  border-radius:4px;
-  background:rgba(184,232,88,0);
-  transition:background .28s ease;
-  pointer-events:none;
-}
-.why-split-item.is-active::before{
-  background:rgba(184,232,88,.07);
-}
-.why-split-item:focus-visible{
-  outline:2px solid #b8e858;
-  outline-offset:2px;
+.whs-h2 em {
+  font-style: normal;
+  color: #6c8c28;
 }
 
-.why-item-num{
-  font:700 11px var(--font-display);
-  color:rgba(255,255,255,.32);
-  padding-top:2px;
-  transition:color .28s;
-  letter-spacing:.06em;
+/* body copy — matches site's intro-lead scale */
+.whs-desc {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.75;
+  color: #5a6660;
+  margin: 0;
+  align-self: end;
+  max-width: 46ch;
 }
-.why-split-item.is-active .why-item-num,
-.why-split-item.is-done .why-item-num{
-  color:#b8e858;
-}
-
-.why-item-body h3{
-  font:600 15px/1.3 var(--font-display);
-  letter-spacing:-.025em;
-  margin:0 0 5px;
-  color:rgba(255,255,255,.55);
-  transition:color .28s;
-}
-.why-split-item.is-active .why-item-body h3{
-  color:#fff;
-}
-.why-split-item.is-done .why-item-body h3{
-  color:rgba(255,255,255,.65);
-}
-.why-item-body p{
-  font-size:12px;
-  color:rgba(255,255,255,.0);
-  line-height:1.65;
-  margin:0;
-  max-height:0;
-  overflow:hidden;
-  transition:max-height .32s ease, color .32s ease, opacity .28s;
-  opacity:0;
-}
-.why-split-item.is-active .why-item-body p{
-  color:rgba(255,255,255,.58);
-  max-height:80px;
-  opacity:1;
+.whs-hl {
+  color: #4a7c28;
+  font-weight: 600;
 }
 
-/* Progress bar on active item */
-.why-split-item.is-active::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  height:1.5px;
-  width:0;
-  background:#b8e858;
-  animation:whyProgress 2.2s linear forwards;
-}
-@keyframes whyProgress{
-  from{width:0}
-  to{width:100%}
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.whs-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.why-item-tick{
-  font-size:12px;
-  color:#b8e858;
-  padding-top:2px;
-  opacity:0;
-  transition:opacity .2s;
-  justify-self:end;
+.whs-card {
+  background: #fff;
+  border-radius: 8px;          /* sharp — matches reference */
+  padding: 32px 28px 36px;
+  box-shadow:
+    0 1px 2px rgba(15,26,22,.04),
+    0 4px 14px rgba(15,26,22,.06);
+  transition: box-shadow .22s ease, transform .22s ease;
+  /* start hidden for GSAP reveal */
+  visibility: hidden;
 }
-.why-split-item.is-done .why-item-tick{
-  opacity:1;
-}
-
-.why-split-cta{
-  margin-top:4px;
-}
-
-/* ── Right column: visual frame ─────────────────────────────────────────── */
-.why-split-visual{
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.whs-card:hover {
+  box-shadow:
+    0 2px 5px rgba(15,26,22,.06),
+    0 8px 24px rgba(15,26,22,.10);
+  transform: translateY(-3px);
 }
 
-.why-visual-frame{
-  position:relative;
-  width:100%;
-  max-width:480px;
-  aspect-ratio:1 / 1;
-  background:#0a1f15;
-  border:1px solid rgba(184,232,88,.14);
-  border-radius:4px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+/* icon chip — dark square, 34 × 34, lime icon */
+.whs-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #17231f;
+  border-radius: 7px;
+  color: #d5f36b;
+  margin-bottom: 20px;
+  flex-shrink: 0;
 }
-.why-visual-frame::before{
-  /* subtle grid pattern */
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:
-    linear-gradient(rgba(184,232,88,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(184,232,88,.04) 1px,transparent 1px);
-  background-size:28px 28px;
-  pointer-events:none;
+.whs-icon-chip svg {
+  width: 15px;
+  height: 15px;
 }
 
-/* SVG */
-.why-iso-svg{
-  position:relative;
-  z-index:2;
-  width:85%;
-  height:85%;
-  filter:drop-shadow(0 12px 32px rgba(0,0,0,.55));
+/* card title — larger, matches intro section heading weight */
+.whs-card-title {
+  font: 700 clamp(22px, 2.2vw, 28px) / 1.2 var(--font-display);
+  letter-spacing: -.03em;
+  color: #0f1a16;
+  margin: 0 0 11px;
 }
 
-/* Caption bar */
-.why-visual-caption{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:14px 18px;
-  background:rgba(10,25,18,.82);
-  border-top:1px solid rgba(184,232,88,.14);
-  backdrop-filter:blur(6px);
-  z-index:3;
-}
-.why-visual-num{
-  font:700 11px var(--font-display);
-  color:#b8e858;
-  letter-spacing:.08em;
-  flex-shrink:0;
-}
-.why-visual-caption strong{
-  display:block;
-  font:600 11px var(--font-display);
-  color:#fff;
-  line-height:1.3;
-}
-.why-visual-caption span{
-  display:block;
-  font-size:7px;
-  letter-spacing:.12em;
-  color:rgba(255,255,255,.38);
-  margin-top:2px;
+/* card body — 14 px, matches site body scale */
+.whs-card-body {
+  font-size: 15px;
+  line-height: 1.70;
+  color: #62706a;
+  margin: 0;
 }
 
-/* ── HUD overlay ─────────────────────────────────────────────────────────── */
-.why-hud{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:4;
-}
-.why-hud-label{
-  position:absolute;
-  top:14px;
-  left:16px;
-  font-size:7px;
-  letter-spacing:.16em;
-  color:rgba(255,255,255,.32);
-  font-weight:700;
-}
-.why-hud-index{
-  position:absolute;
-  top:14px;
-  right:16px;
-  font:700 9px var(--font-display);
-  color:#b8e858;
-  letter-spacing:.06em;
-}
-.why-hud-dots{
-  position:absolute;
-  bottom:52px;
-  right:14px;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-.why-hud-dot{
-  width:4px;
-  height:4px;
-  border-radius:50%;
-  background:rgba(255,255,255,.18);
-  transition:background .28s;
-}
-.why-hud-dot.active{
-  background:#b8e858;
+/* ── Stats strip ────────────────────────────────────────────────────────── */
+.whs-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
 }
 
-/* corner tick marks */
-.why-hud-corner{
-  position:absolute;
-  width:10px;
-  height:10px;
-  border-color:rgba(184,232,88,.3);
-  border-style:solid;
+.whs-stat {
+  background: #fff;
+  border-radius: 8px;          /* sharp — matches cards */
+  padding: 22px 24px 20px;
+  box-shadow:
+    0 1px 2px rgba(15,26,22,.04),
+    0 3px 10px rgba(15,26,22,.05);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  /* start hidden for GSAP reveal */
+  visibility: hidden;
 }
-.why-hud-tl{top:8px;left:8px;border-width:1px 0 0 1px}
-.why-hud-tr{top:8px;right:8px;border-width:1px 1px 0 0}
-.why-hud-bl{bottom:8px;left:8px;border-width:0 0 1px 1px}
-.why-hud-br{bottom:8px;right:8px;border-width:0 1px 1px 0}
+
+/* stat value — matches site's trust-strip large number scale */
+.whs-stat-val {
+  font: 800 clamp(28px, 3vw, 38px) / 1 var(--font-display);
+  letter-spacing: -.045em;
+  color: #0f1a16;
+}
+
+/* stat label */
+.whs-stat-lbl {
+  font-size: 13px;
+  color: #6c8c28;
+  letter-spacing: .01em;
+  line-height: 1.35;
+}
 
 /* ── Responsive ─────────────────────────────────────────────────────────── */
-@media(max-width:900px){
-  .why-split-inner{
-    grid-template-columns:1fr;
-    gap:48px;
-  }
-  .why-split-visual{
-    order:-1;
-  }
-  .why-visual-frame{
-    max-width:360px;
-    aspect-ratio:1/1;
+@media (max-width: 1000px) {
+  .whs-cards { grid-template-columns: repeat(2, 1fr); }
+  .whs-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .whs-header { grid-template-columns: 1fr; gap: 16px; }
+  .whs-desc   { max-width: 56ch; align-self: start; }
+  .whs-cards  { grid-template-columns: 1fr; gap: 10px; }
+  .whs-stats  { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .whs-h2     { font-size: clamp(38px, 10vw, 52px); }
+  .whs-card   { padding: 22px 20px 26px; }
+  .whs-stat   { padding: 16px 18px 14px; }
+}
+
+@media (max-width: 420px) {
+  .whs-stats  { grid-template-columns: 1fr 1fr; }
+}
+
+/* When reduced motion — show immediately */
+@media (prefers-reduced-motion: reduce) {
+  .whs-card,
+  .whs-stat   { visibility: visible !important; opacity: 1 !important; transform: none !important; }
+  .whs-card   { transition: none; }
+  .whs-card:hover { transform: none; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCROLL INTERACTIONS — reveal initial states, stacking cards, performance
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. REVEAL: initial hidden states for GSAP scrub targets ───────────── */
+/* Everything that GSAP will animate FROM autoAlpha:0 must start invisible
+   so there is no flash before JS runs. We use visibility:hidden rather than
+   display:none so layout is preserved. GSAP's autoAlpha restores this. */
+
+.intro-copy .eyebrow,
+.intro-copy h2,
+.intro-copy .intro-lead,
+.intro-copy p:not(.intro-lead),
+.intro-copy .text-link,
+.mission-inner > *,
+.trust-inner > *,
+/* whs cards + stats are hidden inline via component CSS */
+.clients-marquee .clients-head > *,
+.marquee-window,
+.contact-title,
+.contact-head > p,
+.contact-form,
+.contact-aside,
+.footer-main > *,
+.footer-bottom > *,
+.services-gallery-heading h2,
+.contact-title h2 {
+  visibility: hidden; /* GSAP autoAlpha will flip this to visible */
+}
+
+/* When JS hasn't loaded or motion is reduced, show everything */
+@media (prefers-reduced-motion: reduce) {
+  .intro-copy .eyebrow,
+  .intro-copy h2,
+  .intro-copy .intro-lead,
+  .intro-copy p:not(.intro-lead),
+  .intro-copy .text-link,
+  .mission-inner > *,
+  .trust-inner > *,
+  /* whs uses own reduced-motion block */
+  .clients-marquee .clients-head > *,
+  .marquee-window,
+  .contact-title,
+  .contact-head > p,
+  .contact-form,
+  .contact-aside,
+  .footer-main > *,
+  .footer-bottom > *,
+  .services-gallery-heading h2,
+  .contact-title h2 {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
-@media(max-width:600px){
-  .why-split h2{font-size:clamp(38px,10vw,52px)}
-  .why-split-intro{font-size:13px}
-  .why-item-body h3{font-size:14px}
-  .why-visual-frame{max-width:100%;aspect-ratio:1/1}
+
+/* ── 2. CLIP-PATH REVEAL: about-section image ──────────────────────────── */
+.intro-visual-frame {
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
 }
-@media(prefers-reduced-motion:reduce){
-  .why-split-item.is-active::after{animation:none;width:100%}
-  .why-iso-svg *{transition:none!important}
+
+/* ── 3. PERFORMANCE: will-change on animated nodes ────────────────────── */
+.intro-visual-frame img,
+.service-card-image,
+.service-card-image img {
+  will-change: transform;
+}
+
+/* ── 4. MOBILE STACKING CARDS ──────────────────────────────────────────── */
+/* Applied only at ≤ 760 px. Cards become sticky and overlap in a deck. */
+
+@media (max-width: 760px) {
+
+  /* Section needs height so scroll room exists for the stack */
+  .services-showcase {
+    /* height set by JS stacking; min static fallback */
+    height: auto;
+    min-height: 0;
+    padding-bottom: 60px;
+  }
+
+  /* viewport and grid flow naturally; JS handles sticky */
+  .services-showcase .service-scroll-viewport {
+    overflow: visible;
+  }
+
+  .services-showcase .service-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 40px;
+    transform: none !important; /* override desktop horizontal translate */
+    will-change: auto;
+  }
+
+  /* Every card is sticky. JS sets exact top + z-index inline. */
+  .service-card {
+    position: sticky;
+    /* fallback static tops in case JS hasn't set inline yet */
+    border-radius: 4px;
+    overflow: hidden;
+    will-change: transform, opacity;
+    box-shadow:
+      0 2px 8px rgba(23,35,31,.06),
+      0 12px 32px rgba(23,35,31,.10);
+    /* bottom margin provides scroll-room for the NEXT card to arrive */
+    margin-bottom: clamp(60px, 20vw, 110px);
+    transform-origin: top center;
+    transition: box-shadow .3s ease;
+  }
+
+  /* Last card: no bottom margin needed */
+  .service-card:last-child {
+    margin-bottom: 0;
+  }
+
+  /* nth-child fallback tops (JS will override these inline) */
+  .service-card:nth-child(1) { top: 72px;  z-index: 1; }
+  .service-card:nth-child(2) { top: 86px;  z-index: 2; }
+  .service-card:nth-child(3) { top: 100px; z-index: 3; }
+  .service-card:nth-child(4) { top: 114px; z-index: 4; }
+  .service-card:nth-child(5) { top: 128px; z-index: 5; }
+  .service-card:nth-child(6) { top: 142px; z-index: 6; }
+
+  /* Image height on mobile stacked cards */
+  .service-card-image {
+    height: clamp(200px, 48vw, 280px);
+    clip-path: inset(0 0 100% 0); /* GSAP will reveal */
+    will-change: clip-path;
+    overflow: hidden;
+  }
+
+  /* Copy bar stays below image */
+  .service-card-copy {
+    background: #fff;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #e8ede4;
+  }
+  .service-card-copy span:first-child {
+    font: 700 10px/1 var(--font-display);
+    color: #9abe3a;
+    letter-spacing: .08em;
+    min-width: 22px;
+  }
+  .service-card-copy h3 {
+    font: 600 15px/1.25 var(--font-display);
+    letter-spacing: -.025em;
+    margin: 0;
+    flex: 1;
+    color: #17231f;
+  }
+  .service-card-arrow {
+    font-size: 16px;
+    color: #9abe3a;
+  }
+
+  /* Gallery heading visible offset for sticky */
+  .services-gallery-heading {
+    padding-top: 72px;
+    margin-bottom: 24px;
+  }
+}
+
+/* ── 5. STICKY SECTION TRANSITION: smooth trust-strip entry ────────────── */
+.trust-strip {
+  opacity: 0.4; /* GSAP onUpdate will blend this to 1 */
+}
+
+/* Fallback: always show at full opacity if no JS */
+@media (prefers-reduced-motion: reduce) {
+  .trust-strip { opacity: 1 !important; }
+}
+
+/* ── 6. SCROLLYTELLING: mission band stagger ───────────────────────────── */
+/* The mark and text animate from different axes (JS handles this).
+   Set transform-origin so the large quotation mark scales from centre. */
+.mission-mark {
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+.mission-inner p {
+  will-change: transform, opacity;
+}
+
+/* ── 7. SERVICE CARD: image shade & view button (consistent across bps) ── */
+.service-image-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,24,20,.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+.service-view {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 7px 14px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: 700 8px/1 var(--font-display);
+  letter-spacing: .14em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background .2s, border-color .2s;
+}
+.service-view:hover {
+  background: rgba(255,255,255,.24);
+  border-color: rgba(255,255,255,.65);
+}
+
+/* ── 8. WHY SECTION: stagger rows on mobile ────────────────────────────── */
+@media (max-width: 1000px) {
+  /* whs handles its own mobile visibility */
+}
+
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SVC DECK — stacked → spread card interaction
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Section ────────────────────────────────────────────────────────────── */
+.svc-section {
+  background: #f5f5ef;
+  padding: clamp(80px, 9vw, 120px) 0 clamp(60px, 7vw, 88px);
+  overflow: hidden;         /* clip overshooting cards on small screens */
+}
+
+/* ── Heading block ──────────────────────────────────────────────────────── */
+.svc-heading {
+  margin-bottom: clamp(48px, 6vw, 72px);
+}
+.svc-h2 {
+  font: 500 clamp(42px, 5vw, 66px) / 1.05 var(--font-display);
+  letter-spacing: -.07em;
+  color: #17231f;
+  margin: 14px 0 12px;
+}
+.svc-h2 em {
+  font-style: normal;
+  color: #6c8c28;
+}
+.svc-sub {
+  font-size: 15px;
+  color: #62706a;
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* ── Outer deck wrapper ─────────────────────────────────────────────────── */
+/* Fixed height = card height — ZERO layout shift when cards spread */
+.svc-deck-outer {
+  width: 100%;
+  height: 400px;         /* must match CARD_H constant */
+  overflow-x: hidden;
+  overflow-y: visible;
+  transition: overflow-x 0.01s 0.3s;  /* delay so spring finishes first */
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.svc-deck-outer.is-expanded {
+  overflow-x: auto;
+  overflow-y: visible;
+  /* custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #9abe3a #e8ede5;
+}
+.svc-deck-outer.is-expanded::-webkit-scrollbar { height: 4px; }
+.svc-deck-outer.is-expanded::-webkit-scrollbar-track { background: #e8ede5; border-radius: 2px; }
+.svc-deck-outer.is-expanded::-webkit-scrollbar-thumb { background: #9abe3a; border-radius: 2px; }
+
+/* ── Scroll inner ───────────────────────────────────────────────────────── */
+.svc-deck-scroll {
+  position: relative;
+  height: 400px;
+  flex-shrink: 0;
+  /* horizontally centred by the flex parent when narrow */
+}
+
+/* ── Invisible trigger button (covers the whole deck area) ─────────────── */
+/* Positioned behind cards via z-index; cards catch clicks when expanded    */
+.svc-deck-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+  /* focus ring so keyboard users can expand */
+}
+.svc-deck-trigger:focus-visible {
+  outline: 2px solid #9abe3a;
+  outline-offset: 4px;
+}
+
+/* ── Individual cards ───────────────────────────────────────────────────── */
+.svc-card {
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 2px 8px rgba(15,26,22,.10),
+    0 12px 32px rgba(15,26,22,.14);
+  /* Framer Motion handles x, scale, y transforms */
+}
+.svc-card:focus-visible {
+  outline: 2px solid #d5f36b;
+  outline-offset: 3px;
+}
+
+/* photo */
+.svc-card-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #1a3028;
+}
+.svc-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(10,22,16,.7) 100%);
+}
+
+/* content area */
+.svc-card-content {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* number badge */
+.svc-card-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font: 700 10px / 1 var(--font-display);
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+/* title */
+.svc-card-title {
+  font: 600 17px / 1.28 var(--font-display);
+  letter-spacing: -.03em;
+  margin: 0;
+}
+
+/* description — 2 lines max, hidden when stacked */
+.svc-card-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* view button */
+.svc-card-view {
+  margin-top: 10px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  background: rgba(213,243,107,.18);
+  border: 1px solid rgba(213,243,107,.4);
+  border-radius: 6px;
+  color: #d5f36b;
+  font: 600 11px / 1 var(--font-display);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+.svc-card-view:hover {
+  background: rgba(213,243,107,.28);
+  border-color: rgba(213,243,107,.65);
+}
+.svc-card-view:focus-visible {
+  outline: 2px solid #d5f36b;
+  outline-offset: 2px;
+}
+
+/* peek label — right edge of peeking cards */
+.svc-card-peek-label {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font: 700 9px / 1 var(--font-display);
+  letter-spacing: .14em;
+  pointer-events: none;
+  user-select: none;
+  opacity: .7;
+}
+
+/* ── Toggle hint button ─────────────────────────────────────────────────── */
+.svc-toggle-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: clamp(28px, 3vw, 40px);
+  padding: 11px 20px;
+  background: transparent;
+  border: 1.5px solid #c5d0bc;
+  border-radius: 8px;
+  color: #17231f;
+  font: 600 13px / 1 var(--font-display);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.svc-toggle-hint:hover {
+  border-color: #9abe3a;
+  background: #f0f5e8;
+  color: #3a5e1a;
+}
+.svc-toggle-hint:focus-visible {
+  outline: 2px solid #9abe3a;
+  outline-offset: 3px;
+}
+.svc-toggle-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .svc-heading { margin-bottom: 36px; }
+  .svc-h2 { font-size: clamp(36px, 10vw, 50px); }
+  .svc-sub { font-size: 13px; }
+  /* On mobile the deck scrolls natively, no overflow clip */
+  .svc-deck-outer,
+  .svc-deck-outer.is-expanded {
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card {
+    transition: none !important;
+  }
 }
