@@ -8,8 +8,22 @@ export function ClientsMarquee() {
 
   return (
     <section className="clients clients-marquee" id="clients">
-      <div className="wrap clients-head"><div><div className="eyebrow"><span className="eyebrow-line" /> TRUSTED BY INDUSTRY</div><h2>In good company.</h2></div><p>Trusted by 50+ leading industries<br />across Maharashtra.</p></div>
-      <div className="marquee-window"><div className="marquee-track">{loop.map((client, index) => <div className="client-logo" key={`${client.name}-${index}`} aria-hidden={index >= clients.length}><Image src={client.logo} alt={index < clients.length ? `${client.name} logo` : ""} width={150} height={65} unoptimized /></div>)}</div></div>
+      <div className="client-banner">
+        <div className="client-banner-copy">
+          <span className="client-banner-kicker">TRUSTED BY INDUSTRY</span>
+          <h2>Together, we power progress.</h2>
+          <p>Trusted by 50+ leading industries across Maharashtra.</p>
+        </div>
+        <div className="marquee-window" aria-label="Trusted Sunrise Engineers clients">
+          <div className="marquee-track">
+            {loop.map((client, index) => (
+              <div className={`client-logo${/\.(?:gif|jpe?g)$/i.test(client.logo) ? " client-logo-card" : ""}`} key={`${client.name}-${index}`} aria-hidden={index >= clients.length}>
+                <Image src={client.logo} alt={index < clients.length ? `${client.name} logo` : ""} width={150} height={65} unoptimized />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
